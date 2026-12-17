@@ -1,44 +1,47 @@
-# Fossify Clock
-<img alt="Logo" src="graphics/icon.webp" width="120" />
-
-<a href='https://play.google.com/store/apps/details?id=org.fossify.clock'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.clock/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.clock"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
-
-Introducing Fossify Clock – the ultimate timekeeping companion designed to enhance your daily routines and promote better sleep habits. With a multitude of functions tailored to your needs, Fossify Clock seamlessly integrates into your life, offering unparalleled convenience and versatility.
-
-**⌚ MULTIFUNCTIONAL TIMEKEEPING:**  
-Experience the power of versatile time management with Fossify Clock. From serving as a clock widget to functioning as an alarm clock and stopwatch, this app is your go-to tool for regulating your daily activities and improving your overall lifestyle.
-
-**⏰ FEATURE-RICH ALARM:**  
-Wake up refreshed with Fossify Clock's comprehensive alarm features. Set multiple alarms with options like day selection, vibration toggle, custom labels and ringtone customization. Enjoy gradual volume increase and a customizable snooze button for a pleasant waking experience. With a user-friendly interface, setting up alarms has never been easier.
-
-**⏱️ CONVENIENT STOPWATCH:**  
-Track your activities with precision using Fossify Clock's stopwatch function. Measure longer periods or individual laps effortlessly. You can also sort your laps in ascending or descending order.
-
-**⏳ PRECISE TIMER FUNCTIONALITY:**  
-Stay on top of your tasks with Fossify Clock's versatile timer feature. Customize ringtone preferences, toggle vibrations, and pause countdowns to suit your needs. Whether you're timing cooking intervals, managing study sessions, or ensuring timely breaks, Fossify Clock has you covered with precision and ease.
-
-**🌈 CLOCK WIDGET WITH CUSTOMIZABLE FEATURES:**  
-Transform your home screen with Fossify Clock's customizable clock widget. Adjust text color, background color, and transparency. Choose between analog or digital clock to suit your style and easily access essential time information at a glance.
-
-**🎨 CUSTOMIZABLE INTERFACE AND THEMES:**  
-Enjoy a personalized experience with Fossify Clock's material design and dark theme options. Tailor the app to your preferences with customizable colors and themes, enhancing usability and reducing eye strain, especially in low-light environments.
-
-**🔒 PRIVACY-FIRST APPROACH:**  
-Rest assured knowing your privacy is protected with Fossify Clock's offline operation. Experience maximum privacy, security, and stability without sacrificing functionality or convenience.
-
-**🌐 AD-FREE & OPEN-SOURCE:**  
-Say goodbye to intrusive ads and unnecessary permissions. Fossify Clock is ad-free, fully open-source, and grants you complete control over your timekeeping experience.
-
-Upgrade your time management skills, optimize your routines, and prioritize better sleep with Fossify Clock. Download now and take control of your time like never before.
-
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
-
 <div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
+  <img alt="Clock Logo" src="graphics/icon.svg" width="120" />
+  <h1>Clock</h1>
+  <p><strong>com.hdg.clock</strong> — Application Horloge Android simplifiée et modernisée, basée sur Jetpack Compose & Material 3.</p>
 </div>
 
+---
+
+## À propos
+
+**Clock** est une réécriture et modernisation complète issue de [FossifyOrg/Clock](https://github.com/FossifyOrg/Clock) (sous licence GPLv3), conçue pour offrir une interface épurée Material You, un socle technique Android moderne et un code allégé sans dépendances héritées.
+
+### Fonctionnalités
+
+- **Horloge & horloges mondiales** : heure locale grand format (avec secondes en option), date, indicateur de prochaine alarme et ajout rapide de villes avec décalage horaire.
+- **Alarmes & réveil plein écran** : sélecteur d'heure Material 3, jours de répétition, libellés, sonnerie système, vibreur, répétition (snooze), volume progressif et écran de réveil dédié sur écran verrouillé.
+- **Minuteurs multiples** : raccourcis en un clic (`1m`, `3m`, `5m`, `10m`, `15m`, `30m`), pavé numérique rapide, anneau de progression animé, `+1 min`, pause/reprise et notifications interactives.
+- **Chronomètre haute précision** : mesure monotone (`SystemClock.elapsedRealtime()`), liste des tours avec mise en avant du meilleur et du moins bon tour, notification interactive.
+- **Widgets Material You** : widgets numérique et analogique adaptatifs avec écran de configuration Compose (couleurs dynamiques Android 12+ et opacité du fond).
+- **Thèmes & personnalisation** : thème Système, Clair, Sombre et Noir AMOLED, couleurs dynamiques Material You, format 12h/24h et durées configurables.
+
+---
+
+## Stack technique
+
+- **UI** : Kotlin, Jetpack Compose, Material 3 (Dynamic Color, Edge-to-Edge, chiffres tabulaires `tnum`), Navigation Compose, AndroidX SplashScreen
+- **Architecture** : MVVM + Unidirectional Data Flow (`StateFlow`), injection de dépendances **Hilt**
+- **Persistance** : **Room** (`AlarmEntity`, `TimerEntity`, `WorldClockEntity`) + **DataStore Preferences**
+- **Système** : `AlarmManager.setAlarmClock`, Services foreground (`specialUse`), `BroadcastReceiver` (`goAsync()`), `RemoteViews` Material You
+- **Qualité & CI** : Tests unitaires JUnit, Detekt (+ règles Compose), Android Lint, GitHub Actions CI
+
+---
+
+## Compilation et vérifications locales
+
+Prérequis : JDK 21 et Android SDK (`compileSdk 37.2`, `targetSdk 36`, `minSdk 26`).
+
+```bash
+./gradlew testDebugUnitTest detekt lintDebug assembleDebug assembleRelease
+```
+
+---
+
+## Licence
+
+Ce projet est distribué sous licence **GNU General Public License v3.0** — voir [LICENSE](LICENSE).
+Basé initialement sur [Fossify Clock](https://github.com/FossifyOrg/Clock) par FossifyOrg.

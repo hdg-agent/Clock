@@ -10,7 +10,6 @@
     <string name="settings">Paramètres</string>
 
     <!-- Actions & Common -->
-    <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
     <string name="save">Enregistrer</string>
     <string name="delete">Supprimer</string>
@@ -54,7 +53,6 @@
     <string name="missed_alarm">Alarme manquée</string>
     <string name="alarm_timed_out">Alarme expirée</string>
     <string name="alarm_replaced">Remplacée par une autre alarme</string>
-    <string name="alarm_snoozed">Répétition dans %d min</string>
     <string name="snooze_for_minutes">Répéter (%d min)</string>
     <string name="alarm_in_days_hours">Dans %1$dj %2$dh</string>
     <string name="alarm_in_hours_minutes">Dans %1$dh %2$dm</string>

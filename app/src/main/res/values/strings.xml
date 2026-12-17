@@ -10,7 +10,6 @@
     <string name="settings">Settings</string>
 
     <!-- Actions & Common -->
-    <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
@@ -54,7 +53,6 @@
     <string name="missed_alarm">Missed alarm</string>
     <string name="alarm_timed_out">Alarm timed out</string>
     <string name="alarm_replaced">Replaced by another alarm</string>
-    <string name="alarm_snoozed">Snoozed for %d min</string>
     <string name="snooze_for_minutes">Snooze (%d min)</string>
     <string name="alarm_in_days_hours">In %1$dd %2$dh</string>
     <string name="alarm_in_hours_minutes">In %1$dh %2$dm</string>

@@ -65,4 +65,26 @@ class AlarmScheduleCalculatorTest {
         val diff = AlarmScheduleCalculator.timeUntil(now, trigger)
         assertEquals(TimeUntilAlarm(days = 1, hours = 2, minutes = 45), diff)
     }
+
+    @Test
+    fun `recurring alarm wraps from Sunday to Monday`() {
+        val now = ZonedDateTime.of(2026, 6, 21, 20, 0, 0, 0, parisZone) // Sunday
+        val trigger = AlarmScheduleCalculator.calculateNextTrigger(
+            hour = 7,
+            minute = 0,
+            daysMask = DayOfWeekBit.MONDAY,
+            now = now,
+        )
+        assertEquals(ZonedDateTime.of(2026, 6, 22, 7, 0, 0, 0, parisZone), trigger)
+    }
+
+    @Test
+    fun `timeUntil clamps negative duration to zero`() {
+        val now = ZonedDateTime.of(2026, 6, 15, 9, 0, 0, 0, parisZone)
+        val pastTrigger = ZonedDateTime.of(2026, 6, 15, 8, 0, 0, 0, parisZone)
+        assertEquals(
+            TimeUntilAlarm(days = 0, hours = 0, minutes = 0),
+            AlarmScheduleCalculator.timeUntil(now, pastTrigger),
+        )
+    }
 }
