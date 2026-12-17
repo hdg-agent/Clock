@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables de **Clock (`com.hdg.clock`)** sont documentées dans ce fichier.
 
+## [1.1.1] - 2026-12-17
+
+### Fixed
+- Correction de l'ordre d'injection Hilt dans `AlarmsWidgetProvider.onReceive` et unicité des `PendingIntent` pour rendre le bouton ON/OFF du widget Alarmes immédiatement interactif.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

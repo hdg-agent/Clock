@@ -9,6 +9,7 @@ import android.text.format.DateFormat
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.hdg.clock.MainActivity
 import com.hdg.clock.R
 import com.hdg.clock.data.local.AlarmEntity
@@ -87,6 +88,7 @@ class AlarmsWidgetProvider : AppWidgetProvider() {
     @Inject lateinit var clock: Clock
 
     override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
         if (intent.action == ACTION_TOGGLE_ALARM) {
             val alarmId = intent.getIntExtra(EXTRA_ALARM_ID, -1)
             val newEnabled = intent.getBooleanExtra(EXTRA_NEW_ENABLED, false)
@@ -100,9 +102,7 @@ class AlarmsWidgetProvider : AppWidgetProvider() {
                     }
                 }
             }
-            return
         }
-        super.onReceive(context, intent)
     }
 
     override fun onUpdate(
@@ -211,6 +211,7 @@ private fun bindAlarmSlot(
         TOGGLE_REQUEST_BASE + alarm.id,
         Intent(context, AlarmsWidgetProvider::class.java).apply {
             action = AlarmsWidgetProvider.ACTION_TOGGLE_ALARM
+            data = "clock://widget/toggle/${alarm.id}".toUri()
             putExtra(AlarmsWidgetProvider.EXTRA_ALARM_ID, alarm.id)
             putExtra(AlarmsWidgetProvider.EXTRA_NEW_ENABLED, !alarm.isEnabled)
         },

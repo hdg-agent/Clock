@@ -105,9 +105,10 @@
 
             <TextView
                 android:id="@+id/widget_alarm_toggle_0"
-                android:layout_width="52dp"
-                android:layout_height="28dp"
+                android:layout_width="58dp"
+                android:layout_height="34dp"
                 android:background="@drawable/widget_toggle_on"
+                android:clickable="true"
                 android:gravity="center"
                 android:text="@string/widget_toggle_on"
                 android:textColor="#FF0F172A"
@@ -153,9 +154,10 @@
 
             <TextView
                 android:id="@+id/widget_alarm_toggle_1"
-                android:layout_width="52dp"
-                android:layout_height="28dp"
+                android:layout_width="58dp"
+                android:layout_height="34dp"
                 android:background="@drawable/widget_toggle_off"
+                android:clickable="true"
                 android:gravity="center"
                 android:text="@string/widget_toggle_off"
                 android:textColor="@color/widget_text_color"
@@ -201,9 +203,10 @@
 
             <TextView
                 android:id="@+id/widget_alarm_toggle_2"
-                android:layout_width="52dp"
-                android:layout_height="28dp"
+                android:layout_width="58dp"
+                android:layout_height="34dp"
                 android:background="@drawable/widget_toggle_off"
+                android:clickable="true"
                 android:gravity="center"
                 android:text="@string/widget_toggle_off"
                 android:textColor="@color/widget_text_color"
@@ -249,9 +252,10 @@
 
             <TextView
                 android:id="@+id/widget_alarm_toggle_3"
-                android:layout_width="52dp"
-                android:layout_height="28dp"
+                android:layout_width="58dp"
+                android:layout_height="34dp"
                 android:background="@drawable/widget_toggle_off"
+                android:clickable="true"
                 android:gravity="center"
                 android:text="@string/widget_toggle_off"
                 android:textColor="@color/widget_text_color"
