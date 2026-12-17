@@ -25,17 +25,23 @@
     <string name="back">Retour</string>
     <string name="silent">Silencieux</string>
     <string name="default_sound">Par défaut</string>
+    <string name="remove">Retirer</string>
 
     <!-- Clock -->
     <string name="add_city">Ajouter une ville</string>
     <string name="search_city">Rechercher une ville ou un fuseau</string>
     <string name="no_world_clocks">Aucune horloge mondiale</string>
+    <string name="no_world_clocks_hint">Appuyez sur + pour suivre d\'autres fuseaux</string>
     <string name="next_alarm_prefix">Prochaine alarme : %s</string>
+    <string name="day_today">Aujourd\'hui</string>
+    <string name="day_tomorrow">Demain</string>
+    <string name="day_yesterday">Hier</string>
 
     <!-- Alarm -->
     <string name="add_alarm">Ajouter une alarme</string>
     <string name="edit_alarm">Modifier l\'alarme</string>
     <string name="no_alarms">Aucune alarme</string>
+    <string name="no_alarms_hint">Appuyez sur + pour programmer une alarme</string>
     <string name="alarm_label_hint">Libellé</string>
     <string name="alarm_vibrate">Vibreur</string>
     <string name="alarm_sound">Sonnerie</string>
@@ -49,19 +55,35 @@
     <string name="alarm_timed_out">Alarme expirée</string>
     <string name="alarm_replaced">Remplacée par une autre alarme</string>
     <string name="alarm_snoozed">Répétition dans %d min</string>
+    <string name="snooze_for_minutes">Répéter (%d min)</string>
+    <string name="alarm_in_days_hours">Dans %1$dj %2$dh</string>
+    <string name="alarm_in_hours_minutes">Dans %1$dh %2$dm</string>
+    <string name="alarm_in_minutes">Dans %d min</string>
+    <string name="alarm_in_less_than_minute">Dans moins d\'une minute</string>
+    <string name="permission_notifications_title">Activer les notifications</string>
+    <string name="permission_notifications_body">Les notifications sont nécessaires pour afficher les alarmes et minuteurs.</string>
+    <string name="permission_exact_alarm_title">Autoriser les alarmes exactes</string>
+    <string name="permission_exact_alarm_body">Autorisez les alarmes exactes pour déclencher vos réveils à l\'heure.</string>
+    <string name="grant_permission">Autoriser</string>
 
     <!-- Timer -->
     <string name="add_timer">Ajouter un minuteur</string>
     <string name="no_timers">Aucun minuteur</string>
+    <string name="no_timers_hint">Choisissez un raccourci ci-dessus ou appuyez sur +</string>
     <string name="timer_label_hint">Nom du minuteur</string>
     <string name="timer_running">Minuteur en cours</string>
     <string name="timer_finished">Temps écoulé</string>
     <string name="timer_default_label">Minuteur</string>
+    <string name="backspace">Effacer</string>
+    <string name="preset_minutes">%dm</string>
 
     <!-- Stopwatch -->
     <string name="stopwatch_running">Chronomètre en cours</string>
     <string name="stopwatch_paused">Chronomètre en pause</string>
     <string name="lap_number">Tour %d</string>
+    <string name="lap_header_number">#</string>
+    <string name="lap_header_lap">Tour</string>
+    <string name="lap_header_total">Total</string>
 
     <!-- Notification Channels -->
     <string name="channel_alarm_active">Alarmes actives</string>
@@ -71,6 +93,11 @@
     <string name="channel_stopwatch">Chronomètre</string>
 
     <!-- Settings -->
+    <string name="section_appearance">Apparence</string>
+    <string name="section_clock">Horloge</string>
+    <string name="section_alarms">Alarmes</string>
+    <string name="section_timers">Minuteurs</string>
+    <string name="section_about">À propos</string>
     <string name="theme_mode">Thème</string>
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>
@@ -78,11 +105,20 @@
     <string name="theme_amoled">Noir AMOLED</string>
     <string name="dynamic_colors">Couleurs dynamiques</string>
     <string name="show_seconds">Afficher les secondes</string>
-    <string name="use_24h_format">Format 24 heures</string>
+    <string name="time_format">Format de l\'heure</string>
+    <string name="time_format_system">Système</string>
+    <string name="time_format_24h">24 heures</string>
+    <string name="time_format_12h">12 heures</string>
     <string name="snooze_duration">Durée de répétition</string>
+    <string name="auto_silence">Arrêt automatique après</string>
+    <string name="minutes_value">%d min</string>
     <string name="gradual_volume">Volume progressif</string>
+    <string name="version_label">Version %s</string>
 
     <!-- Widgets -->
     <string name="digital_clock_widget">Horloge numérique</string>
     <string name="analog_clock_widget">Horloge analogique</string>
+    <string name="widget_configure_title">Configurer le widget</string>
+    <string name="widget_opacity">Opacité du fond</string>
+    <string name="widget_opacity_value">%d%%</string>
 </resources>

@@ -11,9 +11,6 @@ private const val SECONDS_PER_MINUTE = 60L
 private const val MINUTES_PER_HOUR = 60L
 
 object TimeFormatters {
-    private val formatter24H = DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault())
-    private val formatter12H = DateTimeFormatter.ofPattern("h:mm a", Locale.getDefault())
-
     fun formatAlarmTime(
         hour: Int,
         minute: Int,
@@ -22,12 +19,7 @@ object TimeFormatters {
     ): String {
         val time = LocalTime.of(hour, minute)
         val pattern = if (use24HourFormat) "HH:mm" else "h:mm a"
-        val formatter = if (locale == Locale.getDefault()) {
-            if (use24HourFormat) formatter24H else formatter12H
-        } else {
-            DateTimeFormatter.ofPattern(pattern, locale)
-        }
-        return time.format(formatter)
+        return time.format(DateTimeFormatter.ofPattern(pattern, locale))
     }
 
     fun formatTimerDuration(millis: Long): String {
