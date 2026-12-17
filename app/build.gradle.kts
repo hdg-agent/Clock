@@ -5,8 +5,10 @@ import java.io.FileInputStream
 
 plugins {
     alias(libs.plugins.android)
+    alias(libs.plugins.kotlinCompose)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
     alias(libs.plugins.detekt)
 }
 
@@ -18,9 +20,9 @@ if (keystorePropertiesFile.exists()) {
 
 fun hasSigningVars(): Boolean {
     return providers.environmentVariable("SIGNING_KEY_ALIAS").orNull != null
-            && providers.environmentVariable("SIGNING_KEY_PASSWORD").orNull != null
-            && providers.environmentVariable("SIGNING_STORE_FILE").orNull != null
-            && providers.environmentVariable("SIGNING_STORE_PASSWORD").orNull != null
+        && providers.environmentVariable("SIGNING_KEY_PASSWORD").orNull != null
+        && providers.environmentVariable("SIGNING_STORE_FILE").orNull != null
+        && providers.environmentVariable("SIGNING_STORE_PASSWORD").orNull != null
 }
 
 base {
@@ -29,7 +31,11 @@ base {
 }
 
 android {
-    compileSdk = project.libs.versions.app.build.compileSDKVersion.get().toInt()
+    compileSdk {
+        version = release(project.libs.versions.app.build.compileSDKVersion.get().toInt()) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = project.property("APP_ID").toString()
@@ -63,7 +69,7 @@ android {
     }
 
     buildFeatures {
-        viewBinding = true
+        compose = true
         buildConfig = true
     }
 
@@ -85,6 +91,7 @@ android {
 
     sourceSets {
         getByName("main").java.directories.add("src/main/kotlin")
+        getByName("test").java.directories.add("src/test/kotlin")
     }
 
     compileOptions {
@@ -115,7 +122,6 @@ android {
         checkReleaseBuilds = false
         abortOnError = true
         warningsAsErrors = false
-        baseline = file("lint-baseline.xml")
         lintConfig = rootProject.file("lint.xml")
     }
 
@@ -127,25 +133,37 @@ android {
 }
 
 detekt {
-    baseline = file("detekt-baseline.xml")
     config.setFrom("$rootDir/detekt.yml")
     buildUponDefaultConfig = true
     allRules = false
 }
 
 dependencies {
-    implementation(libs.fossify.commons)
-
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.bundles.lifecycle)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.preference)
-    implementation(libs.kotlinx.coroutines)
-    implementation(libs.numberpicker)
-    implementation(libs.autofittextview)
-    implementation(libs.eventbus)
-    implementation(libs.kotlinx.serialization.json)
+
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.bundles.compose)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
 
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)
+
+    implementation(libs.kotlinx.coroutines)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.serialization.json)
+
     detektPlugins(libs.compose.detekt)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
 }
