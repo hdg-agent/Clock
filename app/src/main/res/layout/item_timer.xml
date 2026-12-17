@@ -12,7 +12,7 @@
     android:paddingHorizontal="@dimen/activity_margin"
     android:paddingVertical="@dimen/normal_margin">
 
-    <org.fossify.clock.views.AutoFitTextView
+    <com.hdg.clock.views.AutoFitTextView
         android:id="@+id/timer_time"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

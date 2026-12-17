@@ -40,7 +40,7 @@
             android:theme="@style/SplashTheme">
 
             <intent-filter>
-                <action android:name="org.fossify.clock.TOGGLE_STOPWATCH" />
+                <action android:name="com.hdg.clock.TOGGLE_STOPWATCH" />
                 <action android:name="android.intent.action.SHOW_ALARMS" />
                 <action android:name="android.intent.action.SHOW_TIMERS" />
                 <action android:name="android.intent.action.SET_ALARM" />

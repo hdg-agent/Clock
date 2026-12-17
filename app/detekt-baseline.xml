@@ -97,8 +97,8 @@
     <ID>TooManyFunctions:AlarmFragment.kt$AlarmFragment : FragmentToggleAlarmInterface</ID>
     <ID>TooManyFunctions:AlarmService.kt$AlarmService : Service</ID>
     <ID>TooManyFunctions:AlarmsAdapter.kt$AlarmsAdapter : MyRecyclerViewAdapterItemTouchHelperContract</ID>
-    <ID>TooManyFunctions:Constants.kt$org.fossify.clock.helpers.Constants.kt</ID>
-    <ID>TooManyFunctions:Context.kt$org.fossify.clock.extensions.Context.kt</ID>
+    <ID>TooManyFunctions:Constants.kt$com.hdg.clock.helpers.Constants.kt</ID>
+    <ID>TooManyFunctions:Context.kt$com.hdg.clock.extensions.Context.kt</ID>
     <ID>TooManyFunctions:DBHelper.kt$DBHelper : SQLiteOpenHelper</ID>
     <ID>TooManyFunctions:IntentHandlerActivity.kt$IntentHandlerActivity : SimpleActivity</ID>
     <ID>TooManyFunctions:MainActivity.kt$MainActivity : SimpleActivity</ID>
@@ -126,11 +126,11 @@
     <ID>VariableNaming:DBHelper.kt$DBHelper$private val COL_TIME_IN_MINUTES = "time_in_minutes"</ID>
     <ID>VariableNaming:DBHelper.kt$DBHelper$private val COL_VIBRATE = "vibrate"</ID>
     <ID>VariableNaming:Long.kt$val MSFormat = if (useLongerMSFormat) "%03d" else "%01d"</ID>
-    <ID>WildcardImport:EditTimerDialog.kt$import org.fossify.clock.extensions.*</ID>
+    <ID>WildcardImport:EditTimerDialog.kt$import com.hdg.clock.extensions.*</ID>
     <ID>WildcardImport:EditTimerDialog.kt$import org.fossify.commons.extensions.*</ID>
     <ID>WildcardImport:SelectAlarmDialog.kt$import org.fossify.commons.extensions.*</ID>
-    <ID>WildcardImport:SplashActivity.kt$import org.fossify.clock.helpers.*</ID>
+    <ID>WildcardImport:SplashActivity.kt$import com.hdg.clock.helpers.*</ID>
     <ID>WildcardImport:TimerDao.kt$import androidx.room.*</ID>
-    <ID>WildcardImport:ViewPagerAdapter.kt$import org.fossify.clock.helpers.*</ID>
+    <ID>WildcardImport:ViewPagerAdapter.kt$import com.hdg.clock.helpers.*</ID>
   </CurrentIssues>
 </SmellBaseline>

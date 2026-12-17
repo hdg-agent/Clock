@@ -7,7 +7,7 @@
         errorLine1="                        openFullScreenIntentSettings(BuildConfig.APPLICATION_ID)"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/extensions/Activity.kt"
+            file="src/main/kotlin/com/hdg/clock/extensions/Activity.kt"
             line="22"
             column="25"/>
     </issue>
@@ -73,7 +73,7 @@
         errorLine1="val Fragment.requiredActivity: FragmentActivity get() = this.activity!!"
         errorLine2="                                                        ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/extensions/Fragment.kt"
+            file="src/main/kotlin/com/hdg/clock/extensions/Fragment.kt"
             line="8"
             column="57"/>
     </issue>
@@ -84,7 +84,7 @@
         errorLine1="class SplashActivity : BaseSplashActivity() {"
         errorLine2="      ~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/activities/SplashActivity.kt"
+            file="src/main/kotlin/com/hdg/clock/activities/SplashActivity.kt"
             line="7"
             column="7"/>
     </issue>
@@ -227,7 +227,7 @@
         errorLine1="        val drawable = activity.resources.getDrawable(drawableId)"
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/dialogs/EditAlarmDialog.kt"
+            file="src/main/kotlin/com/hdg/clock/dialogs/EditAlarmDialog.kt"
             line="259"
             column="24"/>
     </issue>
@@ -238,7 +238,7 @@
         errorLine1="        val drawable = resources.getDrawable(R.drawable.shortcut_stopwatch)"
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/activities/MainActivity.kt"
+            file="src/main/kotlin/com/hdg/clock/activities/MainActivity.kt"
             line="143"
             column="24"/>
     </issue>
@@ -249,7 +249,7 @@
         errorLine1="                        tabItemIcon.setImageDrawable(getDrawable(drawableId))"
         errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/activities/MainActivity.kt"
+            file="src/main/kotlin/com/hdg/clock/activities/MainActivity.kt"
             line="288"
             column="54"/>
     </issue>
@@ -843,7 +843,7 @@
         errorLine1="    override fun onReceive(context: Context, intent: Intent) {"
         errorLine2="                 ~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/receivers/UpdateWidgetReceiver.kt"
+            file="src/main/kotlin/com/hdg/clock/receivers/UpdateWidgetReceiver.kt"
             line="9"
             column="18"/>
     </issue>
@@ -924,7 +924,7 @@
     <issue
         id="UnusedResources"
         message="The resource `R.string.package_name` appears to be unused"
-        errorLine1="    &lt;string name=&quot;package_name&quot; translatable=&quot;false&quot;>org.fossify.clock&lt;/string>"
+        errorLine1="    &lt;string name=&quot;package_name&quot; translatable=&quot;false&quot;>com.hdg.clock&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/donottranslate.xml"
@@ -1132,7 +1132,7 @@
         errorLine1="                shortcutManager.dynamicShortcuts = listOf(stopWatchShortcutInfo)"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/activities/MainActivity.kt"
+            file="src/main/kotlin/com/hdg/clock/activities/MainActivity.kt"
             line="133"
             column="17"/>
     </issue>
@@ -1440,7 +1440,7 @@
         errorLine1="            binding.editAlarmDaylessLabel.text = &quot;(${activity.getString(textId)})&quot;"
         errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/org/fossify/clock/dialogs/EditAlarmDialog.kt"
+            file="src/main/kotlin/com/hdg/clock/dialogs/EditAlarmDialog.kt"
             line="247"
             column="50"/>
     </issue>

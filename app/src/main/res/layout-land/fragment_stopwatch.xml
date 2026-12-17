@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:animateLayoutChanges="true">
 
-    <org.fossify.clock.views.AutoFitTextView
+    <com.hdg.clock.views.AutoFitTextView
         android:id="@+id/stopwatch_time"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
