@@ -5,9 +5,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
-    <uses-permission
-        android:name="android.permission.SCHEDULE_EXACT_ALARM"
-        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -107,6 +105,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".system.receiver.UpcomingAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".system.receiver.RescheduleAlarmsReceiver"
             android:exported="true">
             <intent-filter>
@@ -114,6 +116,7 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
 
@@ -149,6 +152,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_analogue_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.AlarmsWidgetProvider"
+            android:exported="true"
+            android:label="@string/alarms_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_alarms_info" />
         </receiver>
 
     </application>

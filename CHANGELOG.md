@@ -2,6 +2,16 @@
 
 Toutes les évolutions notables de **Clock (`com.hdg.clock`)** sont documentées dans ce fichier.
 
+## [1.1.0] - 2026-12-17
+
+### Added
+- Nouveau widget **Alarmes** interactif (Material You) affichant en priorité les alarmes actives triées par prochain déclenchement, avec bouton ON/OFF direct et accès rapide `+`.
+- Notification publique d'alarme imminente (15 min avant) sur l'écran de verrouillage avec action « Ignorer ».
+
+### Fixed
+- Transitions de retour prédictif et fond de fenêtre opaques sur les thèmes Clair, Sombre et AMOLED.
+- Planification systématique des alarmes via `AlarmManagerCompat.setAlarmClock` avec `showIntent` dédié et resynchronisation à l'ouverture et aux changements d'autorisation.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

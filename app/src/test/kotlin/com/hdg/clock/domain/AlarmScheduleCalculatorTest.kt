@@ -87,4 +87,17 @@ class AlarmScheduleCalculatorTest {
             AlarmScheduleCalculator.timeUntil(now, pastTrigger),
         )
     }
+
+    @Test
+    fun `calculateNextTriggerAfterSkip skips imminent occurrence to next matching day`() {
+        val now = ZonedDateTime.of(2026, 6, 15, 7, 50, 0, 0, parisZone) // Monday
+        val mask = DayOfWeekBit.MONDAY or DayOfWeekBit.THURSDAY
+        val nextAfterSkip = AlarmScheduleCalculator.calculateNextTriggerAfterSkip(
+            hour = 8,
+            minute = 0,
+            daysMask = mask,
+            now = now,
+        )
+        assertEquals(ZonedDateTime.of(2026, 6, 18, 8, 0, 0, 0, parisZone), nextAfterSkip)
+    }
 }

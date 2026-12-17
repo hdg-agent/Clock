@@ -53,6 +53,8 @@
     <string name="missed_alarm">Alarme manquée</string>
     <string name="alarm_timed_out">Alarme expirée</string>
     <string name="alarm_replaced">Remplacée par une autre alarme</string>
+    <string name="upcoming_alarm">Alarme imminente</string>
+    <string name="skip_alarm">Ignorer</string>
     <string name="snooze_for_minutes">Répéter (%d min)</string>
     <string name="alarm_in_days_hours">Dans %1$dj %2$dh</string>
     <string name="alarm_in_hours_minutes">Dans %1$dh %2$dm</string>
@@ -86,6 +88,7 @@
     <!-- Notification Channels -->
     <string name="channel_alarm_active">Alarmes actives</string>
     <string name="channel_alarm_missed">Alarmes manquées</string>
+    <string name="channel_alarm_upcoming">Alarmes imminentes</string>
     <string name="channel_timer_running">Minuteurs en cours</string>
     <string name="channel_timer_finished">Minuteurs terminés</string>
     <string name="channel_stopwatch">Chronomètre</string>
@@ -116,6 +119,9 @@
     <!-- Widgets -->
     <string name="digital_clock_widget">Horloge numérique</string>
     <string name="analog_clock_widget">Horloge analogique</string>
+    <string name="alarms_widget">Alarmes</string>
+    <string name="widget_toggle_on">ON</string>
+    <string name="widget_toggle_off">OFF</string>
     <string name="widget_configure_title">Configurer le widget</string>
     <string name="widget_opacity">Opacité du fond</string>
     <string name="widget_opacity_value">%d%%</string>

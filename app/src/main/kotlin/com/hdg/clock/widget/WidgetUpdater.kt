@@ -16,6 +16,7 @@ class WidgetUpdater @Inject constructor(
         val manager = AppWidgetManager.getInstance(context) ?: return
         updateProvider(manager, DigitalClockWidgetProvider::class.java)
         updateProvider(manager, AnalogClockWidgetProvider::class.java)
+        updateProvider(manager, AlarmsWidgetProvider::class.java)
     }
 
     private fun updateProvider(manager: AppWidgetManager, providerClass: Class<*>) {

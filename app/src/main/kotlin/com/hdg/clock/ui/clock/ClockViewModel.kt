@@ -8,6 +8,7 @@ import com.hdg.clock.data.repository.AlarmRepository
 import com.hdg.clock.data.repository.WorldClockRepository
 import com.hdg.clock.domain.WorldCity
 import com.hdg.clock.domain.WorldClockCatalog
+import com.hdg.clock.system.AlarmScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,7 +50,8 @@ data class ClockUiState(
 @HiltViewModel
 class ClockViewModel @Inject constructor(
     private val worldClockRepository: WorldClockRepository,
-    private val alarmRepository: AlarmRepository,
+    alarmRepository: AlarmRepository,
+    private val alarmScheduler: AlarmScheduler,
     preferences: ClockPreferences,
     private val clock: Clock,
 ) : ViewModel() {
@@ -104,7 +106,7 @@ class ClockViewModel @Inject constructor(
             now = now,
             use24HourFormat = prefs.use24HourFormat,
             showSeconds = prefs.showSeconds,
-            nextAlarmMillis = alarmRepository.nextAlarmTimeMillis(),
+            nextAlarmMillis = alarmScheduler.nextScheduledAlarmTimeMillis(),
             worldClocks = worldItems,
             searchQuery = query,
             availableCities = filteredCities,

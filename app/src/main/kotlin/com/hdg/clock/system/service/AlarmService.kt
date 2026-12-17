@@ -83,6 +83,7 @@ class AlarmService : Service() {
             val use24Hour = prefs.use24HourFormat ?: DateFormat.is24HourFormat(this@AlarmService)
             val notification = notificationHelper.buildActiveAlarmNotification(alarm, use24Hour)
             startForeground(NotificationHelper.NOTIFICATION_ALARM_ID, notification)
+            notificationManager.cancel(NotificationHelper.UPCOMING_ALARM_TAG, alarm.id)
 
             val previous = activeAlarm
             if (previous != null && previous.id == alarm.id) return@launch

@@ -68,6 +68,13 @@ class NotificationHelper @Inject constructor(
             ).apply {
                 setSound(null, null)
             },
+            NotificationChannel(
+                CHANNEL_ALARM_UPCOMING,
+                context.getString(R.string.channel_alarm_upcoming),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                setSound(null, null)
+            },
         )
         notificationManager.createNotificationChannels(channels)
     }
@@ -274,6 +281,7 @@ class NotificationHelper @Inject constructor(
     companion object {
         const val CHANNEL_ALARM_ACTIVE = "alarm_active"
         const val CHANNEL_ALARM_MISSED = "alarm_missed"
+        const val CHANNEL_ALARM_UPCOMING = "alarm_upcoming"
         const val CHANNEL_TIMER_RUNNING = "timer_running"
         const val CHANNEL_TIMER_FINISHED = "timer_finished"
         const val CHANNEL_STOPWATCH = "stopwatch_running"
@@ -283,6 +291,7 @@ class NotificationHelper @Inject constructor(
         const val NOTIFICATION_STOPWATCH_ID = 1003
 
         const val EXTRA_TIMER_ID = "extra_timer_id"
+        const val UPCOMING_ALARM_TAG = "upcoming_alarm"
         private const val MISSED_ALARM_TAG = "missed_alarm"
         private const val ACTION_OFFSET = 31
         private const val REQUEST_OPEN_ALARM = 2001

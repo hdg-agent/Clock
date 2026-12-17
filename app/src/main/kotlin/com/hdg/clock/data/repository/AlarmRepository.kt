@@ -89,12 +89,20 @@ class AlarmRepository @Inject constructor(
         widgetUpdater.updateAll()
     }
 
+    suspend fun skipNextOccurrence(alarmId: Int) {
+        val alarm = alarmDao.getById(alarmId) ?: return
+        if (alarm.daysMask == 0) {
+            dismissAlarm(alarmId)
+        } else {
+            alarmScheduler.scheduleAfterSkip(alarm)
+            widgetUpdater.updateAll()
+        }
+    }
+
     suspend fun rescheduleEnabledAlarms() {
         alarmDao.getEnabled().forEach { alarm ->
             alarmScheduler.schedule(alarm)
         }
         widgetUpdater.updateAll()
     }
-
-    fun nextAlarmTimeMillis(): Long? = alarmScheduler.nextScheduledAlarmTimeMillis()
 }

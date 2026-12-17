@@ -43,6 +43,17 @@ object AlarmScheduleCalculator {
         return candidateToday.plusDays(1)
     }
 
+    fun calculateNextTriggerAfterSkip(
+        hour: Int,
+        minute: Int,
+        daysMask: Int,
+        now: ZonedDateTime,
+    ): ZonedDateTime? {
+        if (daysMask == 0) return null
+        val imminent = calculateNextTrigger(hour, minute, daysMask, now)
+        return calculateNextTrigger(hour, minute, daysMask, imminent)
+    }
+
     fun timeUntil(now: ZonedDateTime, trigger: ZonedDateTime): TimeUntilAlarm {
         val totalMinutes = Duration.between(now, trigger)
             .toMinutes()
