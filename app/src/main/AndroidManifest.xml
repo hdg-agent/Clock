@@ -88,6 +88,11 @@
                 android:value="Notify the user while the stopwatch is running" />
         </service>
 
+        <service
+            android:name=".widget.AlarmsWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
         <receiver
             android:name=".system.receiver.AlarmReceiver"
             android:exported="false" />

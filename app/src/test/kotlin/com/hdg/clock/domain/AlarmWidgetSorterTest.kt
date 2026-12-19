@@ -46,4 +46,20 @@ class AlarmWidgetSorterTest {
         val selected = AlarmWidgetSorter.selectTopAlarms(alarms, now, limit = 4)
         assertEquals(listOf(3, 4, 2, 1), selected.map { it.id })
     }
+
+    @Test
+    fun `selectAllSorted returns every alarm in priority order beyond four items`() {
+        val now = ZonedDateTime.of(2026, 6, 15, 8, 0, 0, 0, parisZone) // Monday 08:00
+        val alarms = listOf(
+            alarm(id = 1, hour = 6, minute = 0, enabled = false),
+            alarm(id = 2, hour = 7, minute = 0, enabled = true),
+            alarm(id = 3, hour = 9, minute = 30, enabled = true),
+            alarm(id = 4, hour = 22, minute = 0, enabled = true),
+            alarm(id = 5, hour = 10, minute = 0, enabled = false),
+            alarm(id = 6, hour = 12, minute = 15, enabled = true),
+        )
+
+        val sorted = AlarmWidgetSorter.selectAllSorted(alarms, now)
+        assertEquals(listOf(3, 6, 4, 2, 1, 5), sorted.map { it.id })
+    }
 }

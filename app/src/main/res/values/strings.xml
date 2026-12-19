@@ -64,6 +64,8 @@
     <string name="permission_notifications_body">Notifications are needed so ringing alarms and timers can alert you.</string>
     <string name="permission_exact_alarm_title">Allow exact alarms</string>
     <string name="permission_exact_alarm_body">Grant exact alarm permission so alarms ring on time.</string>
+    <string name="permission_fullscreen_title">Allow full-screen alarms</string>
+    <string name="permission_fullscreen_body">Required so the ringing alarm screen opens automatically.</string>
     <string name="grant_permission">Allow</string>
 
     <!-- Timer -->

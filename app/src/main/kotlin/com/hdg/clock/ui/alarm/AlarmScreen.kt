@@ -1,6 +1,8 @@
 package com.hdg.clock.ui.alarm
 
 import android.Manifest
+import android.app.NotificationManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -73,6 +75,9 @@ fun AlarmScreen(
     var hasNotificationPermission by remember {
         mutableStateOf(checkNotificationPermission(context))
     }
+    var canUseFullScreenIntent by remember {
+        mutableStateOf(checkFullScreenIntentPermission(context))
+    }
 
     val notificationLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -84,6 +89,7 @@ fun AlarmScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 hasNotificationPermission = checkNotificationPermission(context)
+                canUseFullScreenIntent = checkFullScreenIntentPermission(context)
                 viewModel.refreshPermissions()
             }
         }
@@ -117,6 +123,22 @@ fun AlarmScreen(
                         onAction = {
                             val settingsIntent = Intent(
                                 Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                                Uri.fromParts("package", context.packageName, null),
+                            )
+                            context.startActivity(settingsIntent)
+                        },
+                    )
+                }
+            }
+
+            if (!canUseFullScreenIntent && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                item(key = "fullscreen_perm") {
+                    PermissionBannerCard(
+                        title = stringResource(R.string.permission_fullscreen_title),
+                        body = stringResource(R.string.permission_fullscreen_body),
+                        onAction = {
+                            val settingsIntent = Intent(
+                                Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
                                 Uri.fromParts("package", context.packageName, null),
                             )
                             context.startActivity(settingsIntent)
@@ -168,12 +190,21 @@ fun AlarmScreen(
     }
 }
 
-private fun checkNotificationPermission(context: android.content.Context): Boolean {
+private fun checkNotificationPermission(context: Context): Boolean {
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         ContextCompat.checkSelfPermission(
             context,
             Manifest.permission.POST_NOTIFICATIONS,
         ) == PackageManager.PERMISSION_GRANTED
+    } else {
+        true
+    }
+}
+
+private fun checkFullScreenIntentPermission(context: Context): Boolean {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        manager.canUseFullScreenIntent()
     } else {
         true
     }

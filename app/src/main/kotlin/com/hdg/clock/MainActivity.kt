@@ -42,7 +42,10 @@ import androidx.navigation.compose.rememberNavController
 import com.hdg.clock.data.preferences.ClockPreferences
 import com.hdg.clock.data.preferences.ClockPreferencesData
 import com.hdg.clock.data.repository.AlarmRepository
+import com.hdg.clock.system.ActiveAlarmHolder
+import com.hdg.clock.system.AlarmScheduler
 import com.hdg.clock.system.SystemIntentHandler
+import com.hdg.clock.ui.alarm.AlarmRingingActivity
 import com.hdg.clock.ui.alarm.AlarmScreen
 import com.hdg.clock.ui.clock.ClockScreen
 import com.hdg.clock.ui.navigation.ClockTab
@@ -64,6 +67,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var preferences: ClockPreferences
     @Inject lateinit var systemIntentHandler: SystemIntentHandler
     @Inject lateinit var alarmRepository: AlarmRepository
+    @Inject lateinit var activeAlarmHolder: ActiveAlarmHolder
 
     private var pendingTab by mutableStateOf<ClockTab?>(null)
 
@@ -81,6 +85,18 @@ class MainActivity : ComponentActivity() {
             val prefs by preferences.settings.collectAsStateWithLifecycle(
                 initialValue = ClockPreferencesData(),
             )
+            val activeAlarmId by activeAlarmHolder.activeAlarmId.collectAsStateWithLifecycle()
+
+            LaunchedEffect(activeAlarmId) {
+                if (activeAlarmId != null) {
+                    val ringingIntent = Intent(this@MainActivity, AlarmRingingActivity::class.java).apply {
+                        putExtra(AlarmScheduler.EXTRA_ALARM_ID, activeAlarmId)
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    }
+                    startActivity(ringingIntent)
+                }
+            }
+
             ClockTheme(
                 themeMode = prefs.themeMode,
                 useDynamicColor = prefs.useDynamicColor,

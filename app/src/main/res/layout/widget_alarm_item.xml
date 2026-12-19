@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_alarm_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="4dp">
+
+    <LinearLayout
+        android:id="@+id/widget_alarm_content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_alarm_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:maxLines="1"
+            android:textColor="@color/widget_text_color"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            tools:text="07:00" />
+
+        <TextView
+            android:id="@+id/widget_alarm_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/widget_text_color"
+            android:textSize="12sp"
+            tools:text="Work • Weekdays" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_alarm_toggle"
+        android:layout_width="58dp"
+        android:layout_height="34dp"
+        android:background="@drawable/widget_toggle_on"
+        android:clickable="true"
+        android:gravity="center"
+        android:text="@string/widget_toggle_on"
+        android:textColor="#FF0F172A"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+</LinearLayout>

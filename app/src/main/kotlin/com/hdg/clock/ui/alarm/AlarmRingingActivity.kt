@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.text.format.DateFormat
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.RepeatMode
@@ -24,9 +25,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.AlarmOff
+import androidx.compose.material.icons.rounded.Snooze
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -36,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -65,12 +70,14 @@ class AlarmRingingActivity : ComponentActivity() {
     @Inject lateinit var alarmRepository: AlarmRepository
     @Inject lateinit var activeAlarmHolder: ActiveAlarmHolder
 
+    private var alarmIdState by mutableIntStateOf(-1)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableLockScreenDisplay()
         enableEdgeToEdge()
 
-        val alarmId = intent?.getIntExtra(AlarmScheduler.EXTRA_ALARM_ID, -1) ?: -1
+        alarmIdState = intent?.getIntExtra(AlarmScheduler.EXTRA_ALARM_ID, -1) ?: -1
 
         setContent {
             val prefs by preferences.settings.collectAsStateWithLifecycle(
@@ -80,9 +87,9 @@ class AlarmRingingActivity : ComponentActivity() {
             var alarm by remember { mutableStateOf<AlarmEntity?>(null) }
             var sawActiveAlarm by remember { mutableStateOf(false) }
 
-            LaunchedEffect(alarmId) {
-                if (alarmId != -1) {
-                    alarm = alarmRepository.getAlarm(alarmId)
+            LaunchedEffect(alarmIdState) {
+                if (alarmIdState != -1) {
+                    alarm = alarmRepository.getAlarm(alarmIdState)
                 }
             }
 
@@ -104,14 +111,21 @@ class AlarmRingingActivity : ComponentActivity() {
                     alarm = alarm,
                     use24Hour = use24Hour,
                     snoozeMinutes = prefs.snoozeDurationMinutes,
-                    onSnooze = { sendActionAndFinish(AlarmActionReceiver.ACTION_SNOOZE, alarmId) },
-                    onDismiss = { sendActionAndFinish(AlarmActionReceiver.ACTION_DISMISS, alarmId) },
+                    onSnooze = { sendActionAndFinish(AlarmActionReceiver.ACTION_SNOOZE, alarmIdState) },
+                    onDismiss = { sendActionAndFinish(AlarmActionReceiver.ACTION_DISMISS, alarmIdState) },
                 )
             }
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        alarmIdState = intent.getIntExtra(AlarmScheduler.EXTRA_ALARM_ID, -1)
+    }
+
     private fun enableLockScreenDisplay() {
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
@@ -145,6 +159,10 @@ private fun AlarmRingingScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    BackHandler(enabled = true) {
+        // Require explicit Snooze or Dismiss action while ringing.
+    }
+
     val transition = rememberInfiniteTransition(label = "pulse")
     val pulseScale by transition.animateFloat(
         initialValue = 1f,
@@ -178,7 +196,7 @@ private fun AlarmRingingScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
                     modifier = Modifier
-                        .size(112.dp)
+                        .size(116.dp)
                         .scale(pulseScale)
                         .background(
                             color = MaterialTheme.colorScheme.primaryContainer,
@@ -189,7 +207,7 @@ private fun AlarmRingingScreen(
                     Icon(
                         imageVector = Icons.Rounded.Alarm,
                         contentDescription = null,
-                        modifier = Modifier.size(52.dp),
+                        modifier = Modifier.size(56.dp),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
@@ -219,16 +237,28 @@ private fun AlarmRingingScreen(
                     onClick = onSnooze,
                     modifier = Modifier
                         .weight(1f)
-                        .height(56.dp),
+                        .height(64.dp),
                 ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Snooze,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(text = stringResource(R.string.snooze_for_minutes, snoozeMinutes))
                 }
                 Button(
                     onClick = onDismiss,
                     modifier = Modifier
                         .weight(1f)
-                        .height(56.dp),
+                        .height(64.dp),
                 ) {
+                    Icon(
+                        imageVector = Icons.Rounded.AlarmOff,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(text = stringResource(R.string.dismiss))
                 }
             }

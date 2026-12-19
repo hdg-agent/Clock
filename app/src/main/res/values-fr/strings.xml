@@ -64,6 +64,8 @@
     <string name="permission_notifications_body">Les notifications sont nécessaires pour afficher les alarmes et minuteurs.</string>
     <string name="permission_exact_alarm_title">Autoriser les alarmes exactes</string>
     <string name="permission_exact_alarm_body">Autorisez les alarmes exactes pour déclencher vos réveils à l\'heure.</string>
+    <string name="permission_fullscreen_title">Autoriser les alarmes plein écran</string>
+    <string name="permission_fullscreen_body">Nécessaire pour afficher automatiquement l\'écran de réveil quand l\'alarme sonne.</string>
     <string name="grant_permission">Autoriser</string>
 
     <!-- Timer -->

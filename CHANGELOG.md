@@ -2,6 +2,15 @@
 
 Toutes les évolutions notables de **Clock (`com.hdg.clock`)** sont documentées dans ce fichier.
 
+## [1.2.0] - 2026-12-19
+
+### Added
+- Widget **Alarmes** désormais scrollable via `ListView` + `AlarmsWidgetService` (`RemoteViewsService`) pour parcourir et activer/désactiver toutes les alarmes.
+- Bannière d'autorisation plein écran (`ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT`) sur Android 14+ dans l'onglet Alarmes.
+
+### Fixed
+- Lancement direct et fiable de l'écran de réveil plein écran (`AlarmRingingActivity`) depuis `AlarmService` et `MainActivity`, maintien de l'écran allumé (`FLAG_KEEP_SCREEN_ON`), blocage du retour accidentel et boutons Répéter/Arrêter plus lisibles.
+
 ## [1.1.1] - 2026-12-17
 
 ### Fixed

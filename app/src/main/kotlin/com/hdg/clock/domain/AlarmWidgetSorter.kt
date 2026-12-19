@@ -28,4 +28,9 @@ object AlarmWidgetSorter {
 
         return (enabled + disabled).take(limit)
     }
+
+    fun selectAllSorted(
+        alarms: List<AlarmEntity>,
+        now: ZonedDateTime,
+    ): List<AlarmEntity> = selectTopAlarms(alarms, now, Int.MAX_VALUE)
 }

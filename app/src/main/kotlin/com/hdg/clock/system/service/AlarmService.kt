@@ -20,6 +20,7 @@ import com.hdg.clock.data.repository.AlarmRepository
 import com.hdg.clock.system.ActiveAlarmHolder
 import com.hdg.clock.system.AlarmScheduler
 import com.hdg.clock.system.NotificationHelper
+import com.hdg.clock.ui.alarm.AlarmRingingActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -96,6 +97,7 @@ class AlarmService : Service() {
 
             activeAlarm = alarm
             activeAlarmHolder.setActiveAlarm(alarm.id)
+            launchAlarmRingingActivity(this@AlarmService, alarm.id)
             startEffects(alarm, prefs.gradualVolumeIncrease)
             startAutoDismiss(alarm, prefs.alarmTimeoutSeconds, use24Hour)
         }
@@ -211,5 +213,21 @@ class AlarmService : Service() {
         const val ACTION_START_ALARM = "com.hdg.clock.ACTION_START_ALARM"
         const val ACTION_STOP_ALARM = "com.hdg.clock.ACTION_STOP_ALARM"
         const val SILENT_URI = "silent"
+    }
+}
+
+private fun launchAlarmRingingActivity(context: Context, alarmId: Int) {
+    val ringingIntent = Intent(context, AlarmRingingActivity::class.java).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+            Intent.FLAG_ACTIVITY_CLEAR_TOP or
+            Intent.FLAG_ACTIVITY_NO_USER_ACTION
+        putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarmId)
+    }
+    try {
+        context.startActivity(ringingIntent)
+    } catch (_: SecurityException) {
+        // Fallback to notification fullScreenIntent when background launch is restricted.
+    } catch (_: IllegalStateException) {
+        // Fallback to notification fullScreenIntent when background launch is restricted.
     }
 }
